@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14122b">
+<title>Mini Mayhem Factory</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='8' fill='%23ffd23f' stroke='%230b0a1a' stroke-width='3'/%3E%3Ccircle cx='12' cy='15' r='2.4' fill='%230b0a1a'/%3E%3Ccircle cx='20' cy='15' r='2.4' fill='%230b0a1a'/%3E%3Cpath d='M11 21q5 4 10 0' fill='none' stroke='%230b0a1a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#14122b; --bg2:#1c1940; --card:#242052; --card2:#2d2866; --line:#0b0a1a;
+  --ink:#fff8e7; --dim:#b9b3e6; --mute:#8580bd;
+  --yellow:#ffd23f; --pink:#ff5d8f; --teal:#2ee6c5; --blue:#4da3ff; --purple:#a97bff; --orange:#ff9f43;
+  --green:#5be37d; --red:#ff5964;
+  --r:20px; --shadow:0 6px 0 var(--line);
+  --font:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito","Varela Round",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.35;
+  background-image:radial-gradient(900px 500px at 10% -10%,rgba(255,93,143,.20),transparent 60%),
+    radial-gradient(800px 500px at 95% 0%,rgba(46,230,197,.16),transparent 60%),
+    radial-gradient(rgba(255,255,255,.055) 1.5px,transparent 1.6px);
+  background-size:auto,auto,26px 26px;background-attachment:fixed;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--yellow)}
+.wrap{max-width:1320px;margin:0 auto;padding:18px clamp(12px,3vw,28px) 60px}
+h2{font-size:clamp(18px,2.2vw,24px);margin:0;font-weight:900;letter-spacing:.3px}
+.sec{margin-top:30px}
+.sechead{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-bottom:14px}
+.sechead .sub{color:var(--dim);font-weight:700;font-size:15px}
+.spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:var(--card2);
+  border:2.5px solid var(--line);font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 3px 0 var(--line)}
+.chip b{font-weight:900}
+.etabox{display:inline-flex;flex-direction:column;align-items:flex-start;padding:10px 18px;border-radius:18px;background:#ffd84a;color:#1b1530;border:3px solid #1b1530;box-shadow:0 4px 0 #1b1530;margin-right:6px}
+.etabox .etalbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.etabox .etaval{font-size:30px;font-weight:900;line-height:1.05}
+.etabox .etasub{font-size:12px;font-weight:700;opacity:.75}
+.chip .dot{width:10px;height:10px;border-radius:50%;background:var(--mute)}
+.toy{background:var(--card);border:3px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* ---------- header */
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.logo span{display:grid;place-items:center;width:clamp(30px,4.6vw,46px);height:clamp(34px,5.2vw,52px);border-radius:11px;
+  border:3px solid var(--line);box-shadow:0 5px 0 var(--line);font-weight:900;font-size:clamp(20px,3.2vw,32px);color:var(--line)}
+.logo span:nth-child(odd){transform:rotate(-4deg)} .logo span:nth-child(even){transform:rotate(3deg)}
+.logo .gap{width:8px;border:0;box-shadow:none;background:none}
+.tag{color:var(--dim);font-weight:800;font-size:15px;margin-left:4px}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;border:3px solid var(--line);
+  box-shadow:0 4px 0 var(--line);font-weight:900;background:var(--card2)}
+.pill .lamp{width:13px;height:13px;border-radius:50%;background:var(--mute);border:2px solid var(--line)}
+.pill.busy{background:var(--green);color:var(--line)} .pill.busy .lamp{background:#fff;animation:blink 1s infinite}
+.pill.bad{background:var(--red);color:#fff} .pill.lost{background:var(--orange);color:var(--line)}
+.clock{font-weight:900;color:var(--dim);font-variant-numeric:tabular-nums}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- now banner */
+.now{margin-top:18px;padding:clamp(16px,2.6vw,26px);position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#3a2a8a,#2a2470 55%,#1f3a7a)}
+.now.busy{background:linear-gradient(135deg,#ff5d8f,#a04dff 55%,#4da3ff)}
+.now.bad{background:linear-gradient(135deg,#7a1f3a,#4a1f5a)}
+.now .kicker{font-weight:900;letter-spacing:2px;font-size:13px;text-transform:uppercase;opacity:.9}
+.now h1{margin:4px 0 4px;font-size:clamp(26px,5vw,52px);line-height:1.05;font-weight:900;text-shadow:0 4px 0 rgba(11,10,26,.35)}
+.now .subline{font-weight:700;font-size:clamp(15px,1.8vw,19px);opacity:.95}
+.now .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.now .chip{background:rgba(11,10,26,.45);border-color:rgba(11,10,26,.8)}
+.bar{height:26px;border-radius:999px;background:rgba(11,10,26,.5);border:3px solid var(--line);margin-top:16px;overflow:hidden;display:none}
+.bar.on{display:block}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:var(--yellow);transition:width .8s cubic-bezier(.3,1.4,.5,1);
+  background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.45) 0 12px,transparent 12px 24px);background-size:34px 34px;animation:stripes 1s linear infinite}
+.bar.unknown i{width:35%!important;animation:stripes 1s linear infinite,slide 1.8s ease-in-out infinite alternate}
+@keyframes stripes{to{background-position:34px 0}}
+@keyframes slide{from{margin-left:0}to{margin-left:65%}}
+.gear{position:absolute;right:-30px;top:-30px;width:170px;height:170px;opacity:.16;pointer-events:none}
+.now.busy .gear{animation:spin 9s linear infinite;opacity:.22}
+.gear.g2{right:95px;top:70px;width:90px;height:90px}
+.now.busy .gear.g2{animation:spin 6s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- conveyor */
+.line{margin-top:22px;position:relative;padding-bottom:58px}
+.stations{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.2vw,14px)}
+.st{--c:var(--yellow);padding:12px 8px 10px;text-align:center;position:relative;transition:transform .3s,opacity .3s}
+.st .ico{width:clamp(44px,6vw,64px);height:clamp(44px,6vw,64px);margin:0 auto 6px;border-radius:18px;background:var(--c);border:3px solid var(--line);
+  display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(11,10,26,.18)}
+.st .ico svg{width:60%;height:60%}
+.st .name{font-weight:900;font-size:clamp(13px,1.5vw,18px)}
+.st .what{font-weight:800;font-size:12.5px;color:var(--dim);min-height:17px;margin-top:2px}
+.st .note{font-weight:800;font-size:12.5px;color:var(--ink);min-height:17px;font-variant-numeric:tabular-nums}
+.st .badge{position:absolute;top:-10px;right:-6px;width:28px;height:28px;border-radius:50%;border:3px solid var(--line);background:var(--card2);
+  display:grid;place-items:center;font-weight:900;font-size:14px;color:var(--line)}
+.st.waiting{opacity:.55} .st.waiting .ico{filter:saturate(.35)}
+.st.skipped{opacity:.5}
+.st.done .badge{background:var(--green)} .st.failed .badge{background:var(--red);color:#fff}
+.st.failed{border-color:var(--red)}
+.st.working{background:var(--card2);transform:translateY(-6px);box-shadow:0 12px 0 var(--line),0 0 0 4px var(--c)}
+.st.working .ico{animation:bop .7s ease-in-out infinite alternate}
+.st.working .badge{background:var(--c);animation:spin 1.6s linear infinite}
+@keyframes bop{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-7px) rotate(4deg)}}
+.belt{position:absolute;left:0;right:0;bottom:0;height:34px;border-radius:999px;border:3px solid var(--line);box-shadow:var(--shadow);
+  background:#3a3670;background-image:repeating-linear-gradient(90deg,rgba(11,10,26,.55) 0 6px,transparent 6px 34px);background-size:34px 100%}
+.belt.on{animation:belt .7s linear infinite}
+@keyframes belt{to{background-position:34px 0}}
+.belt:before,.belt:after{content:"";position:absolute;top:3px;width:22px;height:22px;border-radius:50%;background:var(--yellow);border:3px solid var(--line)}
+.belt:before{left:4px}.belt:after{right:4px}
+.belt.on:before,.belt.on:after{animation:spin 1s linear infinite;background:conic-gradient(var(--yellow) 0 25%,var(--orange) 0 50%,var(--yellow) 0 75%,var(--orange) 0)}
+.parcel{position:absolute;bottom:26px;left:8.33%;width:44px;height:38px;margin-left:-22px;transition:left 1.2s cubic-bezier(.5,1.5,.5,1);z-index:2}
+.parcel i{display:block;width:100%;height:100%;border-radius:9px;background:var(--orange);border:3px solid var(--line);position:relative}
+.parcel i:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:9px;margin-left:-4.5px;background:var(--yellow);border-left:3px solid var(--line);border-right:3px solid var(--line)}
+.parcel.on i{animation:jig .35s ease-in-out infinite alternate}
+.parcel.hide{display:none}
+@keyframes jig{from{transform:rotate(-3deg) translateY(0)}to{transform:rotate(3deg) translateY(-3px)}}
+
+/* ---------- storyboard */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 14px}
+.cardx{min-width:0}
+.frame{position:relative;aspect-ratio:9/16;border-radius:16px;border:3px solid var(--line);box-shadow:var(--shadow);overflow:hidden;background:var(--card);cursor:default}
+.frame.has{cursor:zoom-in}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
+.frame img.in{opacity:1}
+.frame .num{position:absolute;top:8px;left:8px;min-width:30px;height:30px;padding:0 7px;border-radius:10px;background:var(--yellow);color:var(--line);
+  border:3px solid var(--line);font-weight:900;display:grid;place-items:center;z-index:2;font-size:15px}
+.frame .ghost{position:absolute;inset:8px;border:3px dashed rgba(255,255,255,.22);border-radius:10px;display:grid;place-items:center;text-align:center;
+  color:var(--mute);font-weight:900;font-size:13px;padding:8px}
+.frame .ghost big{display:block;font-size:44px;line-height:1;opacity:.5;margin-bottom:6px}
+.frame.has .ghost{display:none}
+.frame.drawing{box-shadow:var(--shadow),0 0 0 4px var(--pink)}
+.frame.drawing .ghost{color:var(--ink);border-color:var(--pink);
+  background:linear-gradient(110deg,transparent 30%,rgba(255,93,143,.35) 50%,transparent 70%);background-size:250% 100%;animation:shim 1.4s linear infinite}
+.frame.drawing .ghost big{opacity:1;animation:bop .6s ease-in-out infinite alternate}
+@keyframes shim{from{background-position:120% 0}to{background-position:-130% 0}}
+.cardx.pop .frame{animation:pop .9s cubic-bezier(.2,1.6,.4,1)}
+.cardx.pop .frame:after{content:"NEW!";position:absolute;right:8px;top:8px;background:var(--pink);color:#fff;font-weight:900;font-size:13px;padding:3px 9px;border-radius:999px;
+  border:3px solid var(--line);z-index:3;animation:fadeout 6s forwards}
+@keyframes pop{0%{transform:scale(.3) rotate(-12deg);opacity:0}60%{transform:scale(1.1) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes fadeout{0%,80%{opacity:1}100%{opacity:0}}
+.voice{position:absolute;right:8px;bottom:8px;height:30px;padding:0 9px;border-radius:999px;background:var(--teal);border:3px solid var(--line);z-index:2;
+  display:none;align-items:center;gap:2.5px}
+.voice i{display:block;width:3.5px;border-radius:2px;background:var(--line);height:8px}
+.voice i:nth-child(2){height:15px}.voice i:nth-child(3){height:10px}.voice i:nth-child(4){height:17px}.voice i:nth-child(5){height:7px}
+.voice.done{display:flex}
+.voice.rec{display:flex;background:var(--yellow)}
+.voice.rec i{animation:wave .5s ease-in-out infinite alternate}
+.voice.rec i:nth-child(2){animation-delay:.1s}.voice.rec i:nth-child(3){animation-delay:.25s}.voice.rec i:nth-child(4){animation-delay:.15s}.voice.rec i:nth-child(5){animation-delay:.3s}
+.voice.justdone{animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes wave{from{height:4px}to{height:18px}}
+.cap{margin:9px 3px 0;font-size:13.5px;font-weight:700;color:var(--dim);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.empty{padding:26px;text-align:center;color:var(--dim);font-weight:800;border:3px dashed rgba(255,255,255,.2);border-radius:var(--r)}
+
+/* ---------- two columns */
+.two{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:30px}
+.panel{padding:18px}
+.panel h2{margin-bottom:12px}
+.diary{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;max-height:420px;overflow:auto}
+.diary li{display:flex;gap:10px;align-items:baseline;font-weight:700;font-size:14.5px;padding:7px 11px;border-radius:12px;background:rgba(11,10,26,.3)}
+.diary time{color:var(--mute);font-variant-numeric:tabular-nums;font-size:12.5px;flex:none;min-width:38px}
+.diary li:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--blue);flex:none;align-self:center;border:2px solid var(--line)}
+.diary li.done:before{background:var(--green)} .diary li.finish:before{background:var(--yellow)}
+.diary li.fail:before{background:var(--red)} .diary li.item:before{background:var(--pink)}
+.diary li.finish{background:rgba(255,210,63,.18)} .diary li.fail{background:rgba(255,89,100,.2)}
+.diary li.fresh{animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.helpers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.helper{padding:11px 12px;border-radius:14px;background:rgba(11,10,26,.3);display:flex;gap:10px;align-items:center}
+.helper .lamp{width:16px;height:16px;border-radius:50%;background:#55507f;border:3px solid var(--line);flex:none}
+.helper.on .lamp{background:var(--green);box-shadow:0 0 12px var(--green);animation:blink 1.4s infinite}
+.helper b{display:block;font-weight:900;font-size:14.5px} .helper small{color:var(--dim);font-weight:700;font-size:12.5px;word-break:break-word}
+.meter{margin-top:13px}
+.meter .row{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:5px}
+.meter .row span:last-child{color:var(--dim);font-variant-numeric:tabular-nums}
+.meter .track{height:18px;border-radius:999px;background:rgba(11,10,26,.5);border:3px solid var(--line);overflow:hidden}
+.meter .track i{display:block;height:100%;width:0;background:var(--teal);border-radius:999px;transition:width 1s,background .5s}
+.meter.warm .track i{background:var(--orange)} .meter.hot .track i{background:var(--red)}
+
+/* ---------- shorts gallery */
+.shorts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.short{padding:10px;min-width:0}
+.short .screen{position:relative;aspect-ratio:9/16;border-radius:13px;overflow:hidden;background:#000;border:3px solid var(--line)}
+.short .screen img,.short .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.short .screen video{object-fit:contain}
+.short .noposter{position:absolute;inset:0;background:linear-gradient(160deg,var(--pink),var(--purple) 55%,var(--blue))}
+.play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--yellow);border:4px solid var(--line);box-shadow:0 5px 0 var(--line);
+  display:grid;place-items:center;transition:transform .15s}
+.play:hover{transform:scale(1.1)} .play svg{width:28px;height:28px;margin-left:4px}
+.short .len{position:absolute;right:7px;bottom:7px;background:rgba(11,10,26,.8);padding:2px 8px;border-radius:8px;font-weight:900;font-size:13px}
+.short h3{margin:10px 2px 3px;font-size:16px;font-weight:900;line-height:1.2}
+.short .when{color:var(--dim);font-weight:700;font-size:13px;margin:0 2px}
+.short .row{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 2px}
+.short .chip{font-size:12.5px;padding:3px 9px;box-shadow:none}
+.short .chip.live{background:var(--green);color:var(--line)} .short .chip.sched{background:var(--blue);color:var(--line)}
+.short .langbtn{background:var(--card2);border:2.5px solid var(--line);border-radius:999px;padding:3px 10px;font-weight:800;font-size:12.5px}
+.short .langbtn.sel{background:var(--yellow);color:var(--line)}
+.short a.yt{display:inline-block;font-weight:900;font-size:13.5px;text-decoration:none;background:var(--red);color:#fff;border:2.5px solid var(--line);border-radius:999px;padding:3px 11px}
+
+/* ---------- cast */
+.cast{display:flex;gap:16px;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x proximity}
+.member{flex:none;width:min(300px,72vw);padding:9px;scroll-snap-align:start}
+.member img{display:block;width:100%;aspect-ratio:9/5;object-fit:cover;border-radius:12px;border:3px solid var(--line);background:#ddd;cursor:zoom-in}
+.member b{display:block;margin:9px 3px 0;font-weight:900;font-size:17px} .member small{display:block;margin:0 3px 3px;color:var(--dim);font-weight:700}
+.member:nth-child(6n+1) b{color:var(--yellow)}.member:nth-child(6n+2) b{color:var(--pink)}.member:nth-child(6n+3) b{color:var(--teal)}
+.member:nth-child(6n+4) b{color:var(--blue)}.member:nth-child(6n+5) b{color:var(--purple)}.member:nth-child(6n) b{color:var(--orange)}
+
+/* ---------- lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,7,20,.9);display:none;place-items:center;z-index:50;padding:18px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb img{max-width:100%;max-height:80vh;border-radius:18px;border:4px solid var(--line);box-shadow:0 10px 0 var(--line);background:var(--card)}
+.lb figcaption{max-width:640px;text-align:center;font-weight:800;font-size:17px}
+footer{margin-top:36px;color:var(--mute);font-weight:700;font-size:13px;text-align:center}
+
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+@media (max-width:720px){
+  .stations{grid-template-columns:repeat(3,1fr);gap:16px 10px}
+  .line{padding-bottom:0} .belt,.parcel{display:none}
+  .st.working{transform:none;box-shadow:var(--shadow),0 0 0 4px var(--c)}
+  .board{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px}
+  .cap{font-size:12.5px} .frame .ghost big{font-size:32px}
+  .shorts{grid-template-columns:repeat(2,1fr);gap:12px} .short{padding:7px}
+  .helpers{grid-template-columns:1fr}
+  .gear{display:none}
+  header .spacer{display:none} .tag{flex:1;margin:0}
+  .logo{flex-basis:100%;gap:4px;flex-wrap:nowrap}
+  .logo span{width:calc((100vw - 76px) / 10.3);max-width:46px;height:auto;aspect-ratio:7/8;font-size:clamp(15px,5vw,30px);border-radius:9px;box-shadow:0 4px 0 var(--line)}
+  .logo .gap{width:calc((100vw - 76px) * .03);aspect-ratio:auto}
+  .st .what{display:none} .st{padding:10px 4px 8px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo" aria-label="Mini Mayhem">
+      <span style="background:var(--yellow)">M</span><span style="background:var(--pink)">I</span><span style="background:var(--teal)">N</span><span style="background:var(--blue)">I</span>
+      <span class="gap"></span>
+      <span style="background:var(--orange)">M</span><span style="background:var(--purple)">A</span><span style="background:var(--green)">Y</span><span style="background:var(--yellow)">H</span><span style="background:var(--pink)">E</span><span style="background:var(--teal)">M</span>
+    </div>
+    <div class="tag">The factory floor</div>
+    <div class="spacer"></div>
+    <div class="clock" id="clock"></div>
+    <div class="pill" id="pill"><span class="lamp"></span><span id="pilltxt">Opening the doors…</span></div>
+  </header>
+  <div id="savedbar" style="margin:10px 0 4px;padding:10px 14px;border:3px solid #0b0a1a;border-radius:14px;background:#ffd23f;color:#0b0a1a;font-weight:800">Saved copy. Loading…</div>
+
+  <section class="now toy" id="now" aria-live="polite">
+    <svg class="gear" viewBox="0 0 100 100"><path fill="#fff" d="M43 2h14l2 12 8 3 10-7 10 10-7 10 3 8 12 2v14l-12 2-3 8 7 10-10 10-10-7-8 3-2 12H43l-2-12-8-3-10 7-10-10 7-10-3-8L5 57V43l12-2 3-8-7-10 10-10 10 7 8-3zM50 32a18 18 0 100 36 18 18 0 000-36z"/></svg>
+    <svg class="gear g2" viewBox="0 0 100 100"><path fill="#fff" d="M43 2h14l2 12 8 3 10-7 10 10-7 10 3 8 12 2v14l-12 2-3 8 7 10-10 10-10-7-8 3-2 12H43l-2-12-8-3-10 7-10-10 7-10-3-8L5 57V43l12-2 3-8-7-10 10-10 10 7 8-3zM50 32a18 18 0 100 36 18 18 0 000-36z"/></svg>
+    <div class="kicker" id="kicker">One moment</div>
+    <h1 id="headline">Checking the factory…</h1>
+    <div class="subline" id="subline"></div>
+    <div class="bar" id="bar"><i id="barfill"></i></div>
+    <div class="meta" id="meta"></div>
+  </section>
+
+  <section class="line" aria-label="The six steps">
+    <div class="stations" id="stations"></div>
+    <div class="parcel hide" id="parcel"><i></i></div>
+    <div class="belt" id="belt"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead">
+      <h2 id="boardtitle">Storyboard</h2><span class="sub" id="boardsub"></span>
+      <span class="spacer"></span>
+      <span class="chip" id="cpics" hidden></span><span class="chip" id="cvoice" hidden></span>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="empty" id="boardempty" hidden></div>
+  </section>
+
+  <div class="two">
+    <section class="panel toy">
+      <h2>Factory diary</h2>
+      <ul class="diary" id="diary"></ul>
+    </section>
+    <section class="panel toy">
+      <h2>Machine room</h2>
+      <div class="helpers">
+        <div class="helper" id="hwriter"><span class="lamp"></span><div><b>Story writer</b><small>…</small></div></div>
+        <div class="helper" id="hpainter"><span class="lamp"></span><div><b>Picture painter</b><small>…</small></div></div>
+      </div>
+      <div class="meter" id="mmem"><div class="row"><span>Memory in use</span><span>…</span></div><div class="track"><i></i></div></div>
+      <div class="meter" id="mcpu"><div class="row"><span>How hard the Mac is working</span><span>…</span></div><div class="track"><i></i></div></div>
+    </section>
+  </div>
+
+  <section class="sec">
+    <div class="sechead"><h2>Finished Shorts</h2><span class="sub" id="shortsub"></span></div>
+    <div class="shorts" id="shorts"></div>
+    <div class="empty" id="shortsempty" hidden>No finished Shorts yet. The first one will show up here, ready to play.</div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><h2>The cast</h2><span class="sub">Everyone who lives in Pip's town</span></div>
+    <div class="cast" id="cast"></div>
+  </section>
+
+  <footer id="foot">This page refreshes itself every couple of seconds.</footer>
+</div>
+
+<div class="lb" id="lb"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = text; return e; }
+var demo = new URLSearchParams(location.search).get("demo");
+var API = "snapshot.json";
+
+var ICONS = {
+  story:'<svg viewBox="0 0 24 24" fill="none" stroke="#0b0a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></svg>',
+  images:'<svg viewBox="0 0 24 24" fill="none" stroke="#0b0a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8" fill="#0b0a1a"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>',
+  voice:'<svg viewBox="0 0 24 24" fill="none" stroke="#0b0a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="#0b0a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="#0b0a1a"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="#0b0a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.8 10.6l2 2 3.4-3.6"/></svg>',
+  upload:'<svg viewBox="0 0 24 24" fill="none" stroke="#0b0a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 2.5 5 6 5 9.500l-2 3.500H9l-2-3.500C7 9 8.500 5.500 12 3z"/><circle cx="12" cy="10" r="1.6" fill="#0b0a1a"/><path d="M10 19.500c.5 1 1.200 1.500 2 2 .8-.5 1.500-1 2-2"/></svg>'
+};
+var COLORS = {story:"var(--yellow)", images:"var(--pink)", voice:"var(--teal)", edit:"var(--blue)", check:"var(--purple)", upload:"var(--orange)"};
+var WHAT = {story:"Writes the tale", images:"Draws each scene", voice:"Reads it aloud", edit:"Builds the video", check:"Looks it over", upload:"Sends to YouTube"};
+var STATUSWORD = {waiting:"Waiting", working:"Working…", done:"Done", failed:"Stuck", skipped:"Skipped"};
+var LABEL = {story:"Story", images:"Pictures", voice:"Voice", edit:"Edit", check:"Check", upload:"Upload"};
+var ORDER = ["story","images","voice","edit","check","upload"];
+
+function dur(s){
+  if(s == null) return "";
+  s = Math.max(0, Math.round(s));
+  if(s < 60) return s + " sec";
+  var m = Math.floor(s/60), r = s % 60;
+  if(m < 60) return m + " min" + (m < 10 && r ? " " + r + " sec" : "");
+  return Math.floor(m/60) + " h " + (m % 60) + " min";
+}
+
+/* ---------- conveyor */
+var stEls = {};
+(function buildStations(){
+  var host = $("stations");
+  ORDER.forEach(function(k){
+    var s = el("div","st toy waiting"); s.style.setProperty("--c", COLORS[k]);
+    var b = el("div","badge"); s.appendChild(b);
+    var i = el("div","ico"); i.innerHTML = ICONS[k]; s.appendChild(i);
+    var n = el("div","name"); s.appendChild(n);
+    var w = el("div","what", WHAT[k]); s.appendChild(w);
+    var t = el("div","note"); s.appendChild(t);
+    host.appendChild(s); stEls[k] = {root:s, badge:b, name:n, note:t, what:w};
+  });
+})();
+function renderStations(job){
+  var cur = -1, anyBusy = false;
+  ORDER.forEach(function(k, idx){
+    var st = job ? job.stages.filter(function(x){return x.key===k;})[0] : null;
+    var status = st ? st.status : "waiting", e = stEls[k];
+    e.root.className = "st toy " + status;
+    e.name.textContent = st ? st.label : LABEL[k];
+    e.badge.textContent = status==="done" ? "✓" : status==="failed" ? "!" : status==="working" ? "◔" : status==="skipped" ? "–" : (idx+1);
+    var note = st && st.note ? st.note : "";
+    if(status==="working" && st.elapsed != null) note = (note ? note + " · " : "") + dur(st.elapsed);
+    e.note.textContent = note || (status==="waiting" ? "" : STATUSWORD[status]);
+    e.root.title = (st ? st.label : LABEL[k]) + ": " + STATUSWORD[status];
+    if(status==="working"){ cur = idx; anyBusy = true; }
+    else if(status==="failed" && cur < 0) cur = idx;
+  });
+  var parcel = $("parcel"), belt = $("belt");
+  if(job && job.state==="finished") cur = 5;
+  if(cur < 0 || !job) parcel.classList.add("hide");
+  else { parcel.classList.remove("hide"); parcel.style.left = ((cur + 0.5) / 6 * 100) + "%"; }
+  parcel.classList.toggle("on", anyBusy);
+  belt.classList.toggle("on", anyBusy);
+}
+
+/* ---------- banner */
+function chip(label, value){ var c = el("span","chip"); c.appendChild(document.createTextNode(label + " ")); c.appendChild(el("b",null,value)); return c; }
+function renderNow(s){
+  var job = s.job, now = $("now"), pill = $("pill"), meta = $("meta"), bar = $("bar");
+  meta.textContent = "";
+  now.className = "now toy"; pill.className = "pill"; bar.className = "bar";
+  if(!job){
+    $("kicker").textContent = "All quiet";
+    $("headline").textContent = "The factory is resting";
+    $("subline").textContent = "No Shorts have been made yet. When the next one starts, you can watch it come together right here.";
+    $("pilltxt").textContent = "Resting";
+    return;
+  }
+  if(job.state === "working"){
+    now.classList.add("busy"); pill.classList.add("busy");
+    $("pilltxt").textContent = "Making a Short";
+    $("kicker").textContent = "Now working on";
+    $("headline").textContent = job.headline || "Working on it";
+    $("subline").textContent = job.sub || "";
+    bar.classList.add("on");
+    if(job.percent == null) bar.classList.add("unknown"); else $("barfill").style.width = Math.max(3, job.percent) + "%";
+    if(job.id !== "writing") meta.appendChild(chip("Today's Short:", job.title));
+    if(job.total_left_seconds != null){
+      var eb = document.createElement("div"); eb.className = "etabox";
+      var lft = Math.round(job.total_left_seconds);
+      eb.innerHTML = '<span class="etalbl">Time left</span><span class="etaval">about ' + (lft < 60 ? lft + " sec" : Math.ceil(lft / 60) + " min") + '</span>' +
+        (job.total_expected_seconds ? '<span class="etasub">whole Short takes about ' + Math.round(job.total_expected_seconds / 60) + ' min</span>' : '');
+      meta.appendChild(eb);
+    }
+    if(job.elapsed_seconds != null) meta.appendChild(chip("Running for", dur(job.elapsed_seconds)));
+    var done = job.stages.filter(function(x){return x.status==="done";}).length;
+    meta.appendChild(chip("Step", (Math.min(done + 1, 6)) + " of 6"));
+  } else if(job.state === "failed"){
+    now.classList.add("bad"); pill.classList.add("bad");
+    $("pilltxt").textContent = "Needs a look";
+    $("kicker").textContent = "Stopped early";
+    var bad = job.stages.filter(function(x){return x.status==="failed";})[0];
+    $("headline").textContent = "This Short got stuck" + (bad ? " at the " + bad.label + " step" : "");
+    $("subline").textContent = "Nothing is running right now. Everything made so far is kept, so it can pick up where it left off.";
+    meta.appendChild(chip("Short:", job.title));
+    meta.appendChild(chip("Day:", niceDate(job.date)));
+  } else {
+    $("pilltxt").textContent = "Resting";
+    $("kicker").textContent = "All quiet · nothing being made right now";
+    $("headline").textContent = "Last Short: " + job.title;
+    var up = job.upload, where = "It is finished and saved on this Mac.";
+    if(up && up.url) where = up.privacy === "public" ? "It is finished and live on YouTube." : up.privacy === "scheduled" ? "It is finished and scheduled on YouTube." : "It is finished and on YouTube, visible only to you.";
+    $("subline").textContent = where + " The next one starts by itself.";
+    meta.appendChild(chip("Made on", niceDate(job.date)));
+    if(job.elapsed_seconds != null) meta.appendChild(chip("Took", dur(job.elapsed_seconds)));
+    if(job.videos && job.videos[0] && job.videos[0].seconds) meta.appendChild(chip("Length", Math.round(job.videos[0].seconds) + " sec"));
+  }
+}
+function niceDate(d){
+  var p = (d||"").split("-"); if(p.length !== 3) return d || "";
+  var dt = new Date(+p[0], +p[1]-1, +p[2]);
+  var today = new Date(); today.setHours(0,0,0,0);
+  var diff = Math.round((today - dt) / 864e5);
+  if(diff === 0) return "today"; if(diff === 1) return "yesterday";
+  return dt.toLocaleDateString(undefined, {weekday:"short", day:"numeric", month:"short"});
+}
+
+/* ---------- storyboard */
+var boardJob = null, cards = [], firstPaint = true;
+function loadImg(img, url, tries){
+  img.onload = function(){ img.classList.add("in"); };
+  img.onerror = function(){ if((tries||0) < 6) setTimeout(function(){ loadImg(img, url + "?r=" + Date.now(), (tries||0)+1); }, 2000); };
+  img.src = url;
+}
+function makeCard(n){
+  var root = el("div","cardx"), frame = el("div","frame"), img = el("img");
+  img.alt = "Picture " + n; img.loading = "lazy"; img.decoding = "async";
+  var num = el("div","num", n), ghost = el("div","ghost"), big = el("big",null,n), gl = el("span",null,"Waiting its turn");
+  ghost.appendChild(big); ghost.appendChild(gl);
+  var voice = el("div","voice"); for(var i=0;i<5;i++) voice.appendChild(el("i")); voice.title = "Voice recorded";
+  frame.appendChild(img); frame.appendChild(ghost); frame.appendChild(num); frame.appendChild(voice);
+  var cap = el("p","cap");
+  root.appendChild(frame); root.appendChild(cap);
+  var c = {root:root, frame:frame, img:img, ghostLabel:gl, voice:voice, cap:cap, pic:null, voiceDone:null, big:null, text:""};
+  frame.addEventListener("click", function(){ if(c.big) openLB(c.big, c.text); });
+  return c;
+}
+function renderBoard(job){
+  var board = $("board"), empty = $("boardempty");
+  var lines = job ? job.lines : [];
+  if(!job || !lines.length){
+    board.textContent = ""; cards = []; boardJob = job ? job.id : null;
+    empty.hidden = false;
+    empty.textContent = job && job.state === "working" ? "The story is still being written. Its scenes will appear here one by one." : "The storyboard for the next Short will appear here.";
+    $("cpics").hidden = $("cvoice").hidden = true;
+    $("boardtitle").textContent = "Storyboard"; $("boardsub").textContent = "";
+    return;
+  }
+  empty.hidden = true;
+  var fresh = boardJob !== job.id || cards.length !== lines.length;
+  if(fresh){ board.textContent = ""; cards = lines.map(function(l){ var c = makeCard(l.n); board.appendChild(c.root); return c; }); boardJob = job.id; }
+  $("boardtitle").textContent = "Storyboard";
+  $("boardsub").textContent = "“" + job.title + "”";
+  var cp = $("cpics"), cv = $("cvoice"), k = job.counts;
+  cp.hidden = false; cp.textContent = ""; cp.appendChild(document.createTextNode("Pictures ")); cp.appendChild(el("b",null,k.pictures.done + " / " + k.pictures.total));
+  var vd = lines.filter(function(l){return l.voice;}).length;
+  cv.hidden = false; cv.textContent = ""; cv.appendChild(document.createTextNode("Voice ")); cv.appendChild(el("b",null,vd + " / " + lines.length));
+  lines.forEach(function(l, i){
+    var c = cards[i];
+    c.text = l.text; c.big = l.picture_big;
+    if(c.cap.textContent !== l.text) c.cap.textContent = l.text;
+    if(l.picture !== c.pic){
+      var had = c.pic; c.pic = l.picture;
+      if(l.picture){
+        c.img.classList.remove("in"); loadImg(c.img, l.picture, 0);
+        c.frame.classList.add("has");
+        if(!fresh && !had && !firstPaint){ c.root.classList.remove("pop"); void c.root.offsetWidth; c.root.classList.add("pop"); setTimeout(function(){ c.root.classList.remove("pop"); }, 6500); }
+      } else { c.frame.classList.remove("has"); c.img.removeAttribute("src"); c.img.classList.remove("in"); }
+    }
+    c.frame.classList.toggle("drawing", !!l.drawing);
+    c.ghostLabel.textContent = l.drawing ? "Drawing now…" : "Waiting its turn";
+    var vstate = l.voice ? "done" : l.recording ? "rec" : "";
+    if(vstate !== c.voiceDone){
+      var was = c.voiceDone; c.voiceDone = vstate;
+      c.voice.className = "voice" + (vstate ? " " + vstate : "") + (vstate === "done" && was !== null && !fresh ? " justdone" : "");
+      c.voice.title = vstate === "done" ? "Voice recorded" : "Recording the voice now";
+    }
+  });
+}
+
+/* ---------- diary + machine room */
+var diarySig = "", diaryCount = -1;
+function renderDiary(job){
+  var d = job ? job.diary : [], sig = JSON.stringify(d) + (job ? job.id : "");
+  if(sig === diarySig) return;
+  var grew = diaryCount >= 0 && diarySig.slice(-20) !== "" ;
+  var ul = $("diary"); ul.textContent = "";
+  if(!d.length){ ul.appendChild(el("li",null, "Nothing has happened yet. The diary fills in as the factory works.")); }
+  d.slice().reverse().forEach(function(row, i){
+    var li = el("li", row.kind + (i === 0 && grew ? " fresh" : ""));
+    li.appendChild(el("time",null,row.time || "")); li.appendChild(el("span",null,row.text)); ul.appendChild(li);
+  });
+  diarySig = sig; diaryCount = d.length;
+}
+function setHelper(id, on, onText, offText){
+  var h = $(id); h.classList.toggle("on", !!on); h.querySelector("small").textContent = on ? onText : offText;
+}
+function setMeter(id, pct, text){
+  var m = $(id); if(pct == null){ m.querySelector(".row span:last-child").textContent = "not available"; return; }
+  m.querySelector(".track i").style.width = Math.max(2, Math.min(100, pct)) + "%";
+  m.querySelector(".row span:last-child").textContent = text;
+  m.className = "meter" + (pct >= 90 ? " hot" : pct >= 75 ? " warm" : "");
+}
+function renderSystem(sys){
+  if(!sys) return;
+  var w = sys.writer || {}, p = sys.painter || {};
+  setHelper("hwriter", w.awake, "Awake and thinking" + (w.model ? " (" + w.model + ")" : ""), "Asleep until needed");
+  setHelper("hpainter", p.awake, "Awake with brushes ready", "Asleep until needed");
+  var m = sys.memory, c = sys.cpu;
+  setMeter("mmem", m ? m.percent : null, m ? m.used_gb + " of " + m.total_gb + " GB" : "");
+  setMeter("mcpu", c ? c.percent : null, c ? c.percent + "%" : "");
+}
+
+/* ---------- finished shorts */
+var shortsSig = "";
+function playIcon(){ var b = el("button","play"); b.type = "button"; b.setAttribute("aria-label","Play");
+  b.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 3.500v17l14-8.500z" fill="#0b0a1a"/></svg>'; return b; }
+function renderShorts(list){
+  var sig = JSON.stringify(list.map(function(s){ return [s.id, s.title, s.status, s.videos.map(function(v){return v.url;}), s.poster, s.upload && s.upload.url]; }));
+  if(sig === shortsSig) return; shortsSig = sig;
+  var host = $("shorts"); host.textContent = "";
+  $("shortsempty").hidden = list.length > 0;
+  $("shortsub").textContent = list.length ? list.length + (list.length === 1 ? " made so far" : " made so far") + " · videos open on YouTube" : "";
+  list.forEach(function(s){
+    var card = el("article","short toy"), screen = el("div","screen");
+    function poster(){
+      screen.textContent = "";
+      if(s.poster){ var im = el("img"); im.alt = ""; im.loading = "lazy"; im.src = s.poster; screen.appendChild(im); } else screen.appendChild(el("div","noposter"));
+      if(s.duration) screen.appendChild(el("div","len",s.duration));
+      if(s.upload && s.upload.url){ var pb = playIcon(); pb.addEventListener("click", function(){ window.open(s.upload.url, "_blank", "noopener"); }); screen.appendChild(pb); }
+    }
+    function play(v){
+      document.querySelectorAll(".short video").forEach(function(o){ o.pause(); });
+      screen.textContent = "";
+      var vid = el("video"); vid.controls = true; vid.autoplay = true; vid.playsInline = true; vid.preload = "metadata";
+      if(s.poster) vid.poster = s.poster; vid.src = v.url; screen.appendChild(vid);
+      card.querySelectorAll(".langbtn").forEach(function(b){ b.classList.toggle("sel", b.dataset.lang === v.lang); });
+      var pr = vid.play(); if(pr && pr.catch) pr.catch(function(){});
+    }
+    poster();
+    card.appendChild(screen);
+    card.appendChild(el("h3",null,s.title));
+    card.appendChild(el("p","when",s.nice_date));
+    var row = el("div","row");
+    var st = el("span","chip" + (s.status === "On YouTube" ? " live" : s.status === "Scheduled" ? " sched" : ""), s.status); row.appendChild(st);
+    if(s.upload && s.upload.url){ var a = el("a","yt","Open on YouTube"); a.href = s.upload.url; a.target = "_blank"; a.rel = "noopener noreferrer"; row.appendChild(a); }
+    card.appendChild(row);
+    if(s.videos.length > 1){
+      var lr = el("div","row");
+      s.videos.forEach(function(v){ var b = el("button","langbtn",v.language); b.type = "button"; b.dataset.lang = v.lang; b.addEventListener("click", function(){ play(v); }); lr.appendChild(b); });
+      card.appendChild(lr);
+    }
+    host.appendChild(card);
+  });
+}
+
+/* ---------- cast */
+var castSig = "";
+function renderCast(list){
+  var sig = JSON.stringify(list); if(sig === castSig) return; castSig = sig;
+  var host = $("cast"); host.textContent = "";
+  if(!list.length){ host.appendChild(el("div","empty","The cast will appear here once their pictures are made.")); return; }
+  list.forEach(function(m){
+    var c = el("div","member toy"), im = el("img"); im.alt = m.name; im.loading = "lazy"; im.src = m.sheet;
+    im.addEventListener("click", function(){ openLB(m.sheet_big || m.sheet, m.name + (m.role ? " · " + m.role : "")); });
+    c.appendChild(im); c.appendChild(el("b",null,m.name)); c.appendChild(el("small",null,m.role || " ")); host.appendChild(c);
+  });
+}
+
+/* ---------- lightbox */
+function openLB(url, text){ $("lbimg").src = url; $("lbcap").textContent = text || ""; $("lb").classList.add("on"); }
+$("lb").addEventListener("click", function(){ $("lb").classList.remove("on"); $("lbimg").removeAttribute("src"); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") $("lb").click(); });
+
+/* ---------- polling */
+var fails = 0, lastTitle = "";
+function render(s){
+  $("clock").textContent = s.saved_short || "";
+  $("savedbar").textContent = "Saved copy · last updated " + (s.saved_text || "?") + " · the live page is on the MacBook";
+  renderNow(s); renderStations(s.job); renderBoard(s.job); renderDiary(s.job); renderSystem(s.system);
+  renderShorts(s.shorts || []); renderCast(s.cast || []);
+  var t = s.job && s.job.state === "working" ? s.job.headline + " · Mini Mayhem" : "Mini Mayhem Factory";
+  if(t !== lastTitle){ document.title = t; lastTitle = t; }
+  $("foot").textContent = "This is a saved copy from " + (s.saved_text || "?") + ". It updates when something changes and the MacBook is on." + (s.demo ? " You are looking at a practice run, not a real Short." : "");
+  firstPaint = false;
+}
+function tick(){
+  fetch(API + "?t=" + Date.now(), {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(s){ fails = 0; render(s); })
+    .catch(function(){
+      fails++;
+      if(fails >= 2){ var p = $("pill"); p.className = "pill lost"; $("pilltxt").textContent = "Lost contact, retrying…"; }
+    })
+    .then(function(){ setTimeout(tick, document.hidden ? 300000 : 60000); });
+}
+tick();
+})();
+</script>
+</body>
+</html>
